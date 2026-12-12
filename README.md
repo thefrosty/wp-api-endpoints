@@ -204,7 +204,3 @@ on `127.0.0.1` as `root`/`root` (see `tests/wp-tests-config.php`):
 ```bash
 docker run --restart unless-stopped -p 3306:3306 -e MYSQL_ROOT_PASSWORD=root -e MYSQL_DATABASE=wordpress_test mysql:8.4 --mysql-native-password=ON
 ```
-
-## Credits
-
-The EDD Software Licensing endpoint is originally by [Danny van Kooten](https://github.com/dannyvankooten/).
