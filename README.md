@@ -31,7 +31,7 @@ path.
 composer require thefrosty/wp-api-endpoints:^1.0
 ```
 
-The package is a `wordpress-muplugin`, so with `composer/installers` it lands in `wp-content/mu-plugins/wp-api-endpoints/`.
+The package is a `wordpress-muplugin`, so with `composer/installers` it lands in `wp-content/mu-plugins/api-endpoints/` (set by `extra.installer-name`).
 WordPress doesn't load mu-plugins in subdirectories, and it doesn't need to: the classes come from your project's
 Composer autoloader, which must be loaded before mu-plugins (e.g. from `wp-config.php`). What you add are your
 **endpoint files**, in the root of `wp-content/mu-plugins/`.
