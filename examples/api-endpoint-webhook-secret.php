@@ -71,7 +71,7 @@ if (AbstractApiEndpoint::isRequestFor('/mailchimp-unsub-api')) {
         public function filterActivePlugins(): array
         {
             return [
-                'frosty-media-core/frosty-media-core.php',
+                'my-mailchimp-handler/my-mailchimp-handler.php',
                 'easy-digital-downloads/easy-digital-downloads.php',
             ];
         }

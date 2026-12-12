@@ -7,8 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 WP API Endpoints is a `wordpress-muplugin` Composer package holding `AbstractApiEndpoint`, the base class for
 lightweight API endpoints defined in a project's mu-plugins. For a request whose URI matches the endpoint's path, it
 filters `option_active_plugins` down to the endpoint's list, defines `DISABLE_WP_CRON`, overrides the pluggable
-`get_currentuserinfo()`, removes `widgets_init` callbacks, and answers `400` JSON on `init:99`. It was moved out of
-`Frosty-Media/frosty.media` (`wp-content/mu-plugins/api-endpoints/`) so other projects can use it.
+`get_currentuserinfo()`, removes `widgets_init` callbacks, and answers `400` JSON on `init:99`.
 
 ## Development Commands
 

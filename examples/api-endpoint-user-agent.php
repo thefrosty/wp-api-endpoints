@@ -40,7 +40,7 @@ if (AbstractApiEndpoint::isRequestFor('/cl-checkin-api')) {
         public function filterActivePlugins(): array
         {
             return [
-                'frosty-media-core/frosty-media-core.php',
+                'my-checkin-handler/my-checkin-handler.php',
                 'easy-digital-downloads/easy-digital-downloads.php',
             ];
         }

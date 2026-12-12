@@ -15,9 +15,9 @@ checks, update checks, webhooks, plugin check-ins) don't need your whole site: f
 - removes every `widgets_init` callback,
 - and answers `400 Bad Request` as JSON on `init:99` if nothing responded first.
 
-That cuts the memory and runtime of each remote request a lot (the EDD Software Licensing endpoint below roughly
-halves them on frosty.media). Every other request is untouched: the
-class is only instantiated when the request URI matches your endpoint's path.
+That cuts the memory and runtime of each remote request a lot (roughly half, for the EDD Software Licensing endpoint
+below). Every other request is untouched: the class is only instantiated when the request URI matches your endpoint's
+path.
 
 ## Requirements
 
@@ -202,5 +202,4 @@ docker run --restart unless-stopped -p 3306:3306 -e MYSQL_ROOT_PASSWORD=root -e 
 
 ## Credits
 
-Based on the API endpoint mu-plugins from [frosty.media](https://github.com/Frosty-Media/frosty.media); the EDD
-Software Licensing endpoint is originally by [Danny van Kooten](https://github.com/dannyvankooten/).
+The EDD Software Licensing endpoint is originally by [Danny van Kooten](https://github.com/dannyvankooten/).
