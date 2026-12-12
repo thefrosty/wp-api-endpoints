@@ -8,8 +8,8 @@ declare(strict_types=1);
  * Description: Endpoint for Easy Digital Downloads Software Licensing add-on.
  * Version: 1.1.0
  * License: GPL version 2 or any later version
- * Author: Danny van Kooten
- * Author URI: https://github.com/dannyvankooten/
+ * Author: Austin Passy
+ * Author URI: https://austin.passy.co
  *
  * Copy to wp-content/mu-plugins/ and point your products' updaters at https://example.com/edd-sl-api.
  */

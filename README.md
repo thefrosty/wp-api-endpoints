@@ -6,7 +6,7 @@
 ![Build Status](https://github.com/thefrosty/wp-api-endpoints/actions/workflows/main.yml/badge.svg)
 
 A base class for lightweight API endpoints in WordPress mu-plugins. Remote requests that hit an endpoint (license
-checks, update checks, webhooks, plugin check-ins) don't need your whole site: for a matching request,
+checks, update checks, webhooks, plugin telemetry) don't need your whole site: for a matching request,
 `AbstractApiEndpoint`
 
 - loads **only the plugins you list** (filters `option_active_plugins`),
@@ -97,19 +97,24 @@ usual and responds before `init:99`.
 
 ### Example: refuse unknown clients early
 
-Checks that don't need WordPress at all can run before the endpoint is built. Here only the Custom Login plugin's
-User-Agent may check in:
+Checks that don't need WordPress at all can run before the endpoint is built. Here only your own plugins (sending a
+`User-Agent` like `AcmePlugin/2.1.0`) may post telemetry pings; anything else gets a `403` before a single plugin loads:
 
 ```php
-if (AbstractApiEndpoint::isRequestFor('/cl-checkin-api')) {
-    if (stripos((string)AbstractApiEndpoint::getRequest()->headers->get('User-Agent', ''), 'CustomLogin') === false) {
-        die('Error: illegal api call.');
+use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Response;
+use TheFrosty\WpApiEndpoints\AbstractApiEndpoint;
+
+if (AbstractApiEndpoint::isRequestFor('/telemetry-api')) {
+    if (!str_starts_with((string)AbstractApiEndpoint::getRequest()->headers->get('User-Agent', ''), 'AcmePlugin/')) {
+        new JsonResponse(['status' => 'error', 'message' => 'Forbidden.'], Response::HTTP_FORBIDDEN)->send();
+        exit;
     }
 
     (new readonly class (AbstractApiEndpoint::getRequest()) extends AbstractApiEndpoint {
         public function filterActivePlugins(): array
         {
-            return ['my-checkin-handler/my-checkin-handler.php'];
+            return ['acme-telemetry/acme-telemetry.php'];
         }
     });
 }
