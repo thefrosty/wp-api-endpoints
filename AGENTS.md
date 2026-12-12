@@ -40,7 +40,7 @@ The `phpcs.sh`/`phpcbf.sh` scripts come from the `thefrosty/wp-utilities-dev` de
 |-------------------------------------|---------------------------------------------------------------------------------------------|
 | `src/AbstractApiEndpoint.php`       | The base class (`TheFrosty\WpApiEndpoints`), an `abstract readonly class`                    |
 | `includes/get-currentuserinfo.php`  | Global `get_currentuserinfo()` override, required by the constructor (guarded)              |
-| `wp-api-endpoints.php`              | mu-plugin header; loads the bundled `vendor/autoload.php` for release-zip installs only     |
+| `wp-api-endpoints.php`              | mu-plugin header only; the package is Composer-only and autoloaded by the project           |
 | `examples/`                         | Copyable endpoint mu-plugins (EDD Software Licensing, User-Agent check, webhook secret)     |
 
 - The class is `readonly`, so it can't have static properties: `getRequest()` caches the request in a static local.
@@ -76,6 +76,5 @@ containers use the command `docker ps`. If no database is running, run the follo
 ## GitHub Workflows
 
 - `main.yml` - CI tests (PHP_CodeSniffer on PHP 8.4 and 8.5, PHPUnit, Codecov coverage)
-- `publish.yml` - Build release zip (with `vendor/`) on GitHub releases
 - `security.yml` - PHP security checker
 - `typos.yml` - Typos check

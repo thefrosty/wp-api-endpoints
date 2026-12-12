@@ -13,12 +13,7 @@ declare(strict_types=1);
  * Author URI: https://austin.passy.co
  */
 
-use TheFrosty\WpApiEndpoints\AbstractApiEndpoint;
-
 // Exit if accessed directly.
 defined('ABSPATH') || exit;
 
-// Composer installs are autoloaded by the project; a release zip bundles its own vendor/.
-if (!class_exists(AbstractApiEndpoint::class) && is_readable(__DIR__ . '/vendor/autoload.php')) {
-    require_once __DIR__ . '/vendor/autoload.php';
-}
+// Nothing to load: this is a Composer-only package, autoloaded by the project (TheFrosty\WpApiEndpoints).
