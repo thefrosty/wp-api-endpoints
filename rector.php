@@ -25,7 +25,6 @@ try {
         ->withPaths([
             __DIR__ . '/src',
             __DIR__ . '/tests',
-            __DIR__ . '/wp-api-endpoints.php',
             __DIR__ . '/includes',
             __DIR__ . '/examples',
         ])

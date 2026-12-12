@@ -7,7 +7,6 @@
     <file>src</file>
     <file>includes</file>
     <file>examples</file>
-    <file>wp-api-endpoints.php</file>
     <!-- Exclude the tests directory. -->
     <exclude-pattern>*/tests/*</exclude-pattern>
     <!-- Third-party code -->
