@@ -25,19 +25,7 @@ if (AbstractApiEndpoint::isRequestFor('/edd-sl-api')) {
      * Creates an endpoint for EDD Software Licensing requests.
      * Halves the memory consumption and runtime of all remote requests.
      */
-    (new readonly class (AbstractApiEndpoint::getRequest()) extends AbstractApiEndpoint {
-
-        /**
-         * Set the EDD SL constants.
-         */
-        protected function setUp(): void
-        {
-            // Set constant to use later on.
-            defined('EDD_SL_DOING_API') || define('EDD_SL_DOING_API', true);
-
-            // Prevent session query caused by EDD.
-            defined('EDD_USE_PHP_SESSIONS') || define('EDD_USE_PHP_SESSIONS', true);
-        }
+    new readonly class (AbstractApiEndpoint::getRequest()) extends AbstractApiEndpoint {
 
         /**
          * For all requests to the EDD SL API, we only need to load Easy Digital Downloads + Software Licensing.
@@ -50,5 +38,17 @@ if (AbstractApiEndpoint::isRequestFor('/edd-sl-api')) {
                 'edd-software-licensing/edd-software-licenses.php',
             ];
         }
-    });
+
+        /**
+         * Set the EDD SL constants.
+         */
+        protected function setUp(): void
+        {
+            // Set constant to use later on.
+            defined('EDD_SL_DOING_API') || define('EDD_SL_DOING_API', true);
+
+            // Prevent session query caused by EDD.
+            defined('EDD_USE_PHP_SESSIONS') || define('EDD_USE_PHP_SESSIONS', true);
+        }
+    };
 }
