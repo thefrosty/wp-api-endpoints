@@ -36,14 +36,6 @@ if (AbstractApiEndpoint::isRequestFor('/mailchimp-unsub-api')) {
         private const string SECRET_NAME = 'MAILCHIMP_WEBHOOK_KEY';
 
         /**
-         * Check the webhook key once plugins have loaded.
-         */
-        protected function setUp(): void
-        {
-            add_action('plugins_loaded', [$this, 'authorize']);
-        }
-
-        /**
          * Answer 401 unless the request carries the shared secret.
          */
         public function authorize(): void
@@ -74,6 +66,14 @@ if (AbstractApiEndpoint::isRequestFor('/mailchimp-unsub-api')) {
                 'my-mailchimp-handler/my-mailchimp-handler.php',
                 'easy-digital-downloads/easy-digital-downloads.php',
             ];
+        }
+
+        /**
+         * Check the webhook key once plugins have loaded.
+         */
+        protected function setUp(): void
+        {
+            add_action('plugins_loaded', [$this, 'authorize']);
         }
 
         /**
