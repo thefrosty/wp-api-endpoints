@@ -69,7 +69,7 @@ containers use the command `docker ps`. If no database is running, run the follo
 ## Dependencies
 
 - `thefrosty/wp-utilities` (v4) - `exitOrThrow()`
-- `symfony/http-foundation` - Request and JsonResponse
+- `symfony/http-foundation` - Request and JsonResponse (required through `thefrosty/wp-utilities`)
 - `thefrosty/wp-utilities-dev` (dev) - Shared lint scripts and the `ci-setup`/`typos` GitHub Actions
 
 ## GitHub Workflows
